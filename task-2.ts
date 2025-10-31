@@ -1006,7 +1006,7 @@ const test2 = [1, 2, 7, 8, 9];
 const test3 = [1, 3, 2, 4, 5];
 const test4 = [8, 6, 4, 4, 1];
 
-const isSafe = (level: number[]) => {
+const whereIsTheMistake = (level: number[]) => {
   const isIncreasing = level[0] < level[1] ? true : false;
 
   for (let i = 0; i < level.length; i++) {
@@ -1016,19 +1016,37 @@ const isSafe = (level: number[]) => {
     if (next == undefined) break;
 
     const isFollowingOrder = isIncreasing ? next > current : current > next;
-    if (!isFollowingOrder) return false;
+    if (!isFollowingOrder) return i + 1;
 
     const distance = isIncreasing ? next - current : current - next;
-    if (distance > 3 || distance < 1) return false;
+    if (distance > 3 || distance < 1) return i + 1;
   }
 
+  return -1;
+};
+
+const getIsSafe = (level: number[]): boolean => {
+  const mistakeIndex = whereIsTheMistake(level);
+  if (mistakeIndex !== -1) {
+    const newArray = [
+      ...level.slice(0, mistakeIndex),
+      ...level.slice(mistakeIndex + 1),
+    ];
+    const newMistakeIndex = whereIsTheMistake(newArray);
+    if (newMistakeIndex !== -1) return false;
+  }
   return true;
 };
 
-const getIsSafe = (levels: number[][]): boolean[] =>
-  levels.map((level) => isSafe(level));
+const wrapperFunction = (arrayOfArrays: number[][]): number => {
+  const res = [];
+  for (let i = 0; i < arrayOfArrays.length; i++) {
+    if (getIsSafe(arrayOfArrays[i])) {
+      res.push(getIsSafe(arrayOfArrays[i]));
+    }
+  }
 
-console.log(getIsSafe([test1, test2, test3, test4]));
+  return res.length;
+};
 
-//const res = getIsSafe(arrayOfArrays);
-//console.log(res.filter((x) => x === true).length);
+console.log(wrapperFunction(arrayOfArrays));
