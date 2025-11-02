@@ -1003,8 +1003,11 @@ const arrayOfArrays = [
 
 const test1 = [7, 6, 4, 2, 1];
 const test2 = [1, 2, 7, 8, 9];
-const test3 = [1, 3, 2, 4, 5];
-const test4 = [8, 6, 4, 4, 1];
+const test3 = [9, 7, 6, 2, 1];
+const test4 = [1, 3, 2, 4, 5];
+const test5 = [8, 6, 4, 4, 1];
+const test6 = [1, 3, 6, 7, 9];
+const test7 = [27, 25, 26, 27, 30, 31];
 
 const whereIsTheMistake = (level: number[]) => {
   const isIncreasing = level[0] < level[1] ? true : false;
@@ -1028,25 +1031,51 @@ const whereIsTheMistake = (level: number[]) => {
 const getIsSafe = (level: number[]): boolean => {
   const mistakeIndex = whereIsTheMistake(level);
   if (mistakeIndex !== -1) {
-    const newArray = [
-      ...level.slice(0, mistakeIndex),
-      ...level.slice(mistakeIndex + 1),
-    ];
+    const newArray = level.filter((item, index) => index !== mistakeIndex);
+    const newArray2 = level.filter((item, index) => index !== 0);
     const newMistakeIndex = whereIsTheMistake(newArray);
-    if (newMistakeIndex !== -1) return false;
+    const newMistakeIndex2 = whereIsTheMistake(newArray2);
+    if (newMistakeIndex === -1 || newMistakeIndex2 === -1) {
+      console.log("repaired:", level, "=>", newArray);
+      return true;
+    } else {
+      console.log(
+        "not repaired:",
+        level,
+        "=>",
+        newArray,
+        newArray2,
+        "mistake is at index: ",
+        newMistakeIndex2
+      );
+      return false;
+    }
   }
   return true;
 };
 
+/*
+console.log(getIsSafe(test1));
+console.log(getIsSafe(test2));
+console.log(getIsSafe(test3));
+console.log(getIsSafe(test4));
+console.log(getIsSafe(test5));
+console.log(getIsSafe(test6));
+console.log(getIsSafe(test7));
+*/
+
 const wrapperFunction = (arrayOfArrays: number[][]): number => {
   const res = [];
   for (let i = 0; i < arrayOfArrays.length; i++) {
-    if (getIsSafe(arrayOfArrays[i])) {
-      res.push(getIsSafe(arrayOfArrays[i]));
+    const isS = getIsSafe(arrayOfArrays[i]);
+    if (isS) {
+      res.push(isS);
     }
   }
 
   return res.length;
 };
+
+//console.log(wrapperFunction([test1, test2, test3, test4, test5, test6, test7]));
 
 console.log(wrapperFunction(arrayOfArrays));
