@@ -1009,7 +1009,7 @@ const test5 = [8, 6, 4, 4, 1];
 const test6 = [1, 3, 6, 7, 9];
 const test7 = [27, 25, 26, 27, 30, 31];
 
-const whereIsTheMistake = (level: number[]) => {
+const isThereMistake = (level: number[]) => {
   const isIncreasing = level[0] < level[1] ? true : false;
 
   for (let i = 0; i < level.length; i++) {
@@ -1019,55 +1019,30 @@ const whereIsTheMistake = (level: number[]) => {
     if (next == undefined) break;
 
     const isFollowingOrder = isIncreasing ? next > current : current > next;
-    if (!isFollowingOrder) return i + 1;
+    if (!isFollowingOrder) return true;
 
     const distance = isIncreasing ? next - current : current - next;
-    if (distance > 3 || distance < 1) return i + 1;
+    if (distance > 3 || distance < 1) return true;
   }
 
-  return -1;
+  return false;
 };
 
-const getIsSafe = (level: number[]): boolean => {
-  const mistakeIndex = whereIsTheMistake(level);
-  if (mistakeIndex !== -1) {
-    const newArray = level.filter((item, index) => index !== mistakeIndex);
-    const newArray2 = level.filter((item, index) => index !== 0);
-    const newMistakeIndex = whereIsTheMistake(newArray);
-    const newMistakeIndex2 = whereIsTheMistake(newArray2);
-    if (newMistakeIndex === -1 || newMistakeIndex2 === -1) {
-      console.log("repaired:", level, "=>", newArray);
+const isSafe = (level: number[]): boolean => {
+  for (let i = 0; i < level.length; i++) {
+    const newArray = level.filter((element, index) => index !== i);
+    const isSafe = !isThereMistake(newArray);
+    if (isSafe) {
       return true;
-    } else {
-      console.log(
-        "not repaired:",
-        level,
-        "=>",
-        newArray,
-        newArray2,
-        "mistake is at index: ",
-        newMistakeIndex2
-      );
-      return false;
     }
   }
-  return true;
+  return false;
 };
-
-/*
-console.log(getIsSafe(test1));
-console.log(getIsSafe(test2));
-console.log(getIsSafe(test3));
-console.log(getIsSafe(test4));
-console.log(getIsSafe(test5));
-console.log(getIsSafe(test6));
-console.log(getIsSafe(test7));
-*/
 
 const wrapperFunction = (arrayOfArrays: number[][]): number => {
   const res = [];
   for (let i = 0; i < arrayOfArrays.length; i++) {
-    const isS = getIsSafe(arrayOfArrays[i]);
+    const isS = isSafe(arrayOfArrays[i]);
     if (isS) {
       res.push(isS);
     }
@@ -1075,7 +1050,5 @@ const wrapperFunction = (arrayOfArrays: number[][]): number => {
 
   return res.length;
 };
-
-//console.log(wrapperFunction([test1, test2, test3, test4, test5, test6, test7]));
 
 console.log(wrapperFunction(arrayOfArrays));
