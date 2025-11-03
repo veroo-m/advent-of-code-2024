@@ -20,8 +20,6 @@ const horizontalXMAS = (indicesX: number[]): number => {
       (test[i + 1] === "M" && test[i + 2] === "A" && test[i + 3] === "S") ||
       (test[i - 1] === "M" && test[i - 2] === "A" && test[i - 3] === "S")
     ) {
-      console.log("i", i);
-      console.log(test[i], test[i + 1], test[i + 2], test[i + 3]);
       total = total + 1;
     }
   }
