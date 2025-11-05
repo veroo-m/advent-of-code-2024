@@ -153,9 +153,10 @@ SXSSSMXMASXMXSXMAMXAMXSAMXXXSXXMXSSMMSAXSAMAXXMXMMSXSMSMSAMSSXMXMAMSMXSAXMSXXXMX
 const newLine = string.indexOf("\n") + 1;
 console.log("new line: ", newLine);
 
-const indicesX = Array.from(string.matchAll(new RegExp("X", "g"))).map(
-  (m) => m.index
-);
+const getIndices = (letter: string) =>
+  Array.from(string.matchAll(new RegExp(letter, "g"))).map((m) => m.index);
+
+const indicesX = getIndices("X");
 
 const isMatch = (string: string, indexX: number, step: number): boolean => {
   if (
