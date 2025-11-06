@@ -163,10 +163,10 @@ const isMatch = (
   string: string,
   letters: string[],
   index: number,
-  step: number
+  offset: number[]
 ): boolean => {
   for (let i = 0; i < letters.length; i++) {
-    if (string[index + step * (i + 1)] !== letters[i]) {
+    if (string[index + offset[i]] !== letters[i]) {
       return false;
     }
   }
@@ -177,15 +177,17 @@ const findPattern = (
   string: string,
   letters: string[],
   indices: number[],
-  step: number
+  offset: number[]
 ): number => {
   let total: number = 0;
   for (let i of indices) {
-    if (isMatch(string, letters, i, step)) {
+    if (isMatch(string, letters, i, offset)) {
       total = total + 1;
     }
 
-    if (isMatch(string, letters, i, -step)) {
+    const backwardOffset = offset.map((o) => -o);
+    offset.map((o) => -o);
+    if (isMatch(string, letters, i, backwardOffset)) {
       total = total + 1;
     }
   }
@@ -195,10 +197,32 @@ const findPattern = (
 
 const lettersToMatch = ["M", "A", "S"];
 
+const verticalPattern = [newLine, newLine * 2, newLine * 3];
+
 console.log(
   "SUM: ",
-  findPattern(string, lettersToMatch, indicesX, 1) +
-    findPattern(string, lettersToMatch, indicesX, newLine) +
-    findPattern(string, lettersToMatch, indicesX, newLine + 1) +
-    findPattern(string, lettersToMatch, indicesX, newLine - 1)
+  findPattern(string, lettersToMatch, indicesX, [1, 2, 3]) +
+    findPattern(string, lettersToMatch, indicesX, verticalPattern) +
+    findPattern(string, lettersToMatch, indicesX, [
+      (newLine + 1) * 1,
+      (newLine + 1) * 2,
+      (newLine + 1) * 3,
+    ]) +
+    findPattern(string, lettersToMatch, indicesX, [
+      (newLine - 1) * 1,
+      (newLine - 1) * 2,
+      (newLine - 1) * 3,
+    ])
+);
+
+const indicesOfA = getIndices(string, "A");
+const letterToMatch1 = ["M", "S"];
+
+const diagonalPatternPlus = [(newLine + 1) * 2];
+const diagonalPatternMinus = [(newLine - 1) * 2];
+
+console.log(
+  "SUM OF X-MAS:",
+  findPattern(string, letterToMatch1, indicesOfA, diagonalPatternPlus) +
+    findPattern(string, letterToMatch1, indicesOfA, diagonalPatternMinus)
 );
