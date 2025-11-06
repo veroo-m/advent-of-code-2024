@@ -154,6 +154,8 @@ const getNewLine = (text: string) => text.indexOf("\n") + 1;
 
 const newLine = getNewLine(string);
 
+const newLineTest = getNewLine(test);
+
 const getIndices = (text: string, letter: string) =>
   Array.from(text.matchAll(new RegExp(letter, "g"))).map((m) => m.index);
 
@@ -166,6 +168,12 @@ const isMatch = (
   offset: number[]
 ): boolean => {
   for (let i = 0; i < letters.length; i++) {
+    console.log(
+      "string[index + offset[i]]",
+      string[index + offset[i]],
+      "letters[i]:",
+      letters[i]
+    );
     if (string[index + offset[i]] !== letters[i]) {
       return false;
     }
@@ -177,17 +185,29 @@ const findPattern = (
   string: string,
   letters: string[],
   indices: number[],
-  offset: number[]
+  offset: number[] | number[][]
 ): number => {
   let total: number = 0;
-  for (let i of indices) {
-    if (isMatch(string, letters, i, offset)) {
-      total = total + 1;
-    }
 
-    const backwardOffset = offset.map((o) => -o);
-    offset.map((o) => -o);
-    if (isMatch(string, letters, i, backwardOffset)) {
+  const singleOffset = offset as number[];
+  const arrayOffsets = offset as number[][];
+
+  const isSinglePattern = typeof offset[0] === "number";
+
+  for (let i of indices) {
+    if (isSinglePattern) {
+      if (isMatch(string, letters, i, singleOffset)) {
+        total = total + 1;
+      }
+
+      const backwardOffset = singleOffset.map((o) => -o);
+      if (isMatch(string, letters, i, backwardOffset)) {
+        total = total + 1;
+      }
+    } else {
+      for (let y = 0; y < arrayOffsets.length; y++) {
+        if (!isMatch(string, letters, i, arrayOffsets[y])) total = total;
+      }
       total = total + 1;
     }
   }
@@ -199,30 +219,32 @@ const lettersToMatch = ["M", "A", "S"];
 
 const verticalPattern = [newLine, newLine * 2, newLine * 3];
 
-console.log(
-  "SUM: ",
-  findPattern(string, lettersToMatch, indicesX, [1, 2, 3]) +
-    findPattern(string, lettersToMatch, indicesX, verticalPattern) +
-    findPattern(string, lettersToMatch, indicesX, [
-      (newLine + 1) * 1,
-      (newLine + 1) * 2,
-      (newLine + 1) * 3,
-    ]) +
-    findPattern(string, lettersToMatch, indicesX, [
-      (newLine - 1) * 1,
-      (newLine - 1) * 2,
-      (newLine - 1) * 3,
-    ])
-);
+//console.log(
+//  "SUM: ",
+//  findPattern(string, lettersToMatch, indicesX, [1, 2, 3]) +
+//    findPattern(string, lettersToMatch, indicesX, verticalPattern) +
+//    findPattern(string, lettersToMatch, indicesX, [
+//      (newLine + 1) * 1,
+//      (newLine + 1) * 2,
+//      (newLine + 1) * 3,
+//    ]) +
+//    findPattern(string, lettersToMatch, indicesX, [
+//      (newLine - 1) * 1,
+//      (newLine - 1) * 2,
+//      (newLine - 1) * 3,
+//    ])
+//);
 
-const indicesOfA = getIndices(string, "A");
-const letterToMatch1 = ["M", "S"];
+const indicesOfA = getIndices(test, "A");
+const letterToMatch1 = ["M", "A", "S"];
 
-const diagonalPatternPlus = [(newLine + 1) * 2];
-const diagonalPatternMinus = [(newLine - 1) * 2];
+const diagonalPatternPlus = [-(newLineTest - 1), 0, newLineTest + 1];
+const diagonalPatternMinus = [-(newLineTest + 1), 0, newLineTest - 1];
 
 console.log(
   "SUM OF X-MAS:",
-  findPattern(string, letterToMatch1, indicesOfA, diagonalPatternPlus) +
-    findPattern(string, letterToMatch1, indicesOfA, diagonalPatternMinus)
+  findPattern(test, letterToMatch1, indicesOfA, [
+    diagonalPatternPlus,
+    diagonalPatternMinus,
+  ])
 );
