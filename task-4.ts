@@ -150,32 +150,42 @@ MAMSMMMMASAMASASXAAAMASMAMMSAMXAASMMMMSAMXAXMAMXMAXXMSMMSAMXSMSASXSAMXSAMAAXMAMS
 MMMAAAXSASASASMSXMSSMASMXMXMASMSMMAAAAXXAASMSAMXMSSXMAAXMAMAAASASASXSAMXSMMSMMXXXXSAMAXAXAXAAMMAMSMXAMSAAMSSMMSAMSMMMMAAMAXMMSAXXMAMAAAAAMXA
 SXSSSMXMASXMXSXMAMXAMXSAMXXXSXXMXSSMMSAXSAMAXXMXMMSXSMSMSAMSSXMXMAMSMXSAXMSXXXMXAMSMMXSSMSMSASMMMXSMXSMSSMMAMXMAXAMXSSMSMSMMMMMSMMASMSMMMSAS`;
 
-const newLine = string.indexOf("\n") + 1;
-console.log("new line: ", newLine);
+const getNewLine = (text: string) => text.indexOf("\n") + 1;
 
-const getIndices = (letter: string) =>
-  Array.from(string.matchAll(new RegExp(letter, "g"))).map((m) => m.index);
+const newLine = getNewLine(string);
 
-const indicesX = getIndices("X");
+const getIndices = (text: string, letter: string) =>
+  Array.from(text.matchAll(new RegExp(letter, "g"))).map((m) => m.index);
 
-const isMatch = (string: string, indexX: number, step: number): boolean => {
-  if (
-    string[indexX + step] === "M" &&
-    string[indexX + step * 2] === "A" &&
-    string[indexX + step * 3] === "S"
-  )
-    return true;
-  else return false;
+const indicesX = getIndices(string, "X");
+
+const isMatch = (
+  string: string,
+  letters: string[],
+  index: number,
+  step: number
+): boolean => {
+  for (let i = 0; i < letters.length; i++) {
+    if (string[index + step * (i + 1)] !== letters[i]) {
+      return false;
+    }
+  }
+  return true;
 };
 
-const findXMAS = (string: string, indices: number[], step: number): number => {
+const findPattern = (
+  string: string,
+  letters: string[],
+  indices: number[],
+  step: number
+): number => {
   let total: number = 0;
   for (let i of indices) {
-    if (isMatch(string, i, step)) {
+    if (isMatch(string, letters, i, step)) {
       total = total + 1;
     }
 
-    if (isMatch(string, i, -step)) {
+    if (isMatch(string, letters, i, -step)) {
       total = total + 1;
     }
   }
@@ -183,10 +193,12 @@ const findXMAS = (string: string, indices: number[], step: number): number => {
   return total;
 };
 
+const lettersToMatch = ["M", "A", "S"];
+
 console.log(
   "SUM: ",
-  findXMAS(string, indicesX, 1) +
-    findXMAS(string, indicesX, newLine) +
-    findXMAS(string, indicesX, newLine + 1) +
-    findXMAS(string, indicesX, newLine - 1)
+  findPattern(string, lettersToMatch, indicesX, 1) +
+    findPattern(string, lettersToMatch, indicesX, newLine) +
+    findPattern(string, lettersToMatch, indicesX, newLine + 1) +
+    findPattern(string, lettersToMatch, indicesX, newLine - 1)
 );
