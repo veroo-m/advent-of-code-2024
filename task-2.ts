@@ -1052,3 +1052,4 @@ const wrapperFunction = (arrayOfArrays: number[][]): number => {
 };
 
 console.log(wrapperFunction(arrayOfArrays));
+export {};

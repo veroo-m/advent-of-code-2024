@@ -235,16 +235,32 @@ const verticalPattern = [newLine, newLine * 2, newLine * 3];
 //    ])
 //);
 
-const indicesOfA = getIndices(test, "A");
+const indicesOfA = getIndices(string, "A");
 const letterToMatch1 = ["M", "A", "S"];
 
-const diagonalPatternPlus = [-(newLineTest - 1), 0, newLineTest + 1];
-const diagonalPatternMinus = [-(newLineTest + 1), 0, newLineTest - 1];
+const topLeft = -newLine - 1;
+const topRight = -newLine + 1;
+const bottomLeft = newLine - 1;
+const bottomRight = newLine + 1;
 
-console.log(
-  "SUM OF X-MAS:",
-  findPattern(test, letterToMatch1, indicesOfA, [
-    diagonalPatternPlus,
-    diagonalPatternMinus,
-  ])
-);
+function isXMatch(i: number): boolean {
+  const letters = [
+    string[i + topLeft],
+    string[i + topRight],
+    string[i + bottomLeft],
+    string[i + bottomRight],
+  ];
+  if (
+    letters.filter((x) => x === "M").length === 2 &&
+    letters.filter((x) => x === "S").length === 2 &&
+    letters[0] !== letters[3]
+  ) {
+    return true;
+  }
+  return false;
+}
+
+const count = indicesOfA.reduce((rdx, i) => rdx + (isXMatch(i) ? 1 : 0), 0);
+
+console.log("SUM OF X-MAS:", count);
+export {};

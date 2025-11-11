@@ -216,3 +216,4 @@ const totalSimilarityScore = sortedArray1.reduce((acc, item) => {
 }, 0);
 
 console.log(totalSimilarityScore);
+export {};

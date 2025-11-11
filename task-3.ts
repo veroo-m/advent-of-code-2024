@@ -67,3 +67,4 @@ function findClosest(index: number, array: number[]): number {
   if (closestIndex === undefined) return 0;
   else return closestIndex;
 }
+export {};
