@@ -31,7 +31,7 @@ const updatesTest = [
   [97, 13, 75, 29, 47],
 ];
 
-const getLeftValues = (array: number[][]): number[] => {
+const getLeftValues = (array: number[][]): number[] => { //make left and right a parameter
   const values = array.map((tuple) => {
     return tuple[0];
   });
@@ -46,32 +46,25 @@ const getRightValues = (array: number[][]): number[] => {
 };
 
 const sortingRule = [];
-
-let leftValues = getLeftValues(orderingRuleTest);
-let rightValues = getRightValues(orderingRuleTest);
 let currentOrderingRules = orderingRuleTest;
-
 const getSortingRule = () => {
   for (let i = 0; i < orderingRuleTest.length; i++) {
-    if (leftValues.length === 1) {
-      sortingRule.push(leftValues[0]);
-      sortingRule.push(rightValues[0]); // ??
-      return sortingRule;
-    }
+    let leftValues = getLeftValues(currentOrderingRules);
+    let rightValues = getRightValues(currentOrderingRules);
+
     const node = leftValues.find((x) => {
       return !rightValues.includes(x);
     });
-
     sortingRule.push(node);
-
-    const orderingRuleWithoutNode = currentOrderingRules.filter((x) => {
+    currentOrderingRules = currentOrderingRules.filter((x) => {
       return x[0] !== node;
     });
 
-    leftValues = getLeftValues(orderingRuleWithoutNode);
-    rightValues = getRightValues(orderingRuleWithoutNode);
-    currentOrderingRules = orderingRuleWithoutNode;
-  }
+    if (rightValues.length === 1) {
+      sortingRule.push(rightValues[0]);
+      return sortingRule;
+    }
+
   return sortingRule;
 };
 
