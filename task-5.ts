@@ -68,4 +68,50 @@ const getSortingRule = () => {
   return sortingRule;
 };
 
-console.log(getSortingRule());
+const sortingRule = getSortingRule();
+
+const isArraySorted = (arrayToCheck: number[], rule: number[]) => {
+  let indices: number[] = [];
+  for (let i = 0; i < arrayToCheck.length; i++) {
+    indices.push(rule.findIndex((value) => value === arrayToCheck[i]));
+  }
+
+  for (let i = 0; i < indices.length; i++) {
+    if (indices[i] !== -1 && indices[i] > indices[i + 1]) {
+      return false;
+    }
+  }
+  return true;
+};
+
+const getSafeArrays = (arrays: number[][]) => {
+  const safeArrays = arrays.filter((array) => {
+    if (isArraySorted(array, sortingRule)) {
+      return array;
+    }
+  });
+  return safeArrays;
+};
+
+const getMiddleNumbers = (arrays: number[][]) => {
+  const middleValue = arrays.map((array) => {
+    const middleIndex = Math.floor(array.length / 2);
+    return array[middleIndex];
+  });
+
+  return middleValue;
+};
+
+const safeArrays = getSafeArrays(updatesTest);
+
+const middleNumbers = getMiddleNumbers(safeArrays);
+
+const getSum = (arrayOfNumber: number[]) => {
+  let sum = 0;
+
+  // iterate over each item in the array
+  for (let i = 0; i < middleNumbers.length; i++) {
+    sum += middleNumbers[i];
+  }
+  return sum;
+};
