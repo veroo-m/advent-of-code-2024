@@ -1532,9 +1532,9 @@ const getRightValues = (array: number[][]): number[] => {
   return values;
 };
 
-const sortingRule = [];
-let currentOrderingRules = orderingRuleTest;
-const getSortingRule = () => {
+const getSortingRule = (orderingRule: number[][]) => {
+  let currentOrderingRules = orderingRule;
+  const sortingRule = [];
   for (let i = 0; i < orderingRuleTest.length; i++) {
     let leftValues = getLeftValues(currentOrderingRules);
     let rightValues = getRightValues(currentOrderingRules);
@@ -1551,11 +1551,12 @@ const getSortingRule = () => {
       sortingRule.push(rightValues[0]);
       return sortingRule;
     }
+  }
 
   return sortingRule;
 };
 
-const sortingRule = getSortingRule();
+const sortingRule = getSortingRule(orderingRule);
 
 const isArraySorted = (arrayToCheck: number[], rule: number[]) => {
   let indices: number[] = [];
@@ -1564,7 +1565,7 @@ const isArraySorted = (arrayToCheck: number[], rule: number[]) => {
   }
 
   for (let i = 0; i < indices.length; i++) {
-    if (indices[i] !== -1 && indices[i] > indices[i + 1]) {
+    if (indices[i] > indices[i + 1]) {
       return false;
     }
   }
@@ -1589,7 +1590,7 @@ const getMiddleNumbers = (arrays: number[][]) => {
   return middleValue;
 };
 
-const safeArrays = getSafeArrays(updatesTest);
+const safeArrays = getSafeArrays(updates);
 
 const middleNumbers = getMiddleNumbers(safeArrays);
 
@@ -1597,8 +1598,12 @@ const getSum = (arrayOfNumber: number[]) => {
   let sum = 0;
 
   // iterate over each item in the array
-  for (let i = 0; i < middleNumbers.length; i++) {
-    sum += middleNumbers[i];
+  for (let i = 0; i < arrayOfNumber.length; i++) {
+    sum += arrayOfNumber[i];
   }
   return sum;
 };
+
+const sum = getSum(middleNumbers);
+
+console.log(sum);
