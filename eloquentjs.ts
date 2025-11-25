@@ -6,62 +6,89 @@ const height = 9;
 const innerSquareLength = 3;
 let string = "";
 
-const findCenterCharCoordinates = (width, height) => {
-  const x = Math.floor(width / 2);
-  const y = Math.floor(height / 2);
+const findCenterChar = (width, height) => {
+  const centerChar = Math.floor((width * height) / 2);
+  return centerChar;
+};
+
+const centerChar = findCenterChar(width, height);
+console.log(centerChar);
+
+const getCornersIndexes = (width, innerSquareLength, centerChar) => {
+  const step = Math.floor(innerSquareLength / 2);
+  const topLeft = centerChar - (width + step);
+  const topRight = centerChar - (width - step);
+  const bottomLeft = centerChar + (width - step);
+  const bottomRight = centerChar + (width + step);
+
+  return { topLeft, topRight, bottomLeft, bottomRight };
+};
+
+const getCoordinates = (index, width, height) => {
+  const y = Math.floor(height - index / width);
+  const x = Math.floor(index % width);
+
   return { x, y };
 };
 
-const centerChar = findCenterCharCoordinates(width, height);
-console.log(centerChar);
+const { topLeft, topRight, bottomLeft, bottomRight } = getCornersIndexes(
+  width,
+  innerSquareLength,
+  centerChar
+);
 
-const getSquareCoordinates = (innerSquareLength, centerChar, width) => {
-  const step = Math.floor(innerSquareLength / 2);
-  let coordinates = [];
-
-  for (let x = 0; x < innerSquareLength; x++) {
-    if (x < step) {
-      for (let y = 0; y < innerSquareLength; y++) {
-        if (y < step) {
-          const x = centerChar.x - 1;
-          const y = centerChar.y - 1;
-          coordinates.push({ x: x, y: y });
-        } else {
-          const x = centerChar.x + 1;
-          const y = centerChar.y - 1;
-
-          coordinates.push({ x: x, y: y });
-        }
-      }
-    } else {
-      for (let y = 0; y < innerSquareLength; y++) {
-        if (y > step) {
-          const x = centerChar.x + 1;
-          const y = centerChar.y + 1;
-          coordinates.push({ x: x, y: y });
-        } else {
-          const x = centerChar.x - 1;
-          const y = centerChar.y + 1;
-
-          coordinates.push({ x: x, y: y });
-        }
-      }
-    }
-  }
-
-  return coordinates;
-};
+const coordinatesTopLeft = getCoordinates(topLeft, width, height);
+const coordinatesBottomLeft = getCoordinates(bottomLeft, width, height);
+const coordinatesTopRight = getCoordinates(topRight, width, height);
+const coordinatesBottomRight = getCoordinates(bottomRight, width, height);
 
 console.log(
-  "coordinates: ",
-  getSquareCoordinates(innerSquareLength, centerChar, width)
+  "coordinatesTopLeft: ",
+  coordinatesTopLeft,
+  "coordinatesBottomLeft:",
+  coordinatesBottomLeft,
+  "coordinatesTopRight:",
+  coordinatesTopRight,
+  "coordinatesBottomRight:",
+  coordinatesBottomRight
 );
+
+function isColliding(
+  index,
+  {
+    coordinatesTopLeft,
+    coordinatesBottomLeft,
+    coordinatesTopRight,
+    coordinatesBottomRight,
+  }
+) {
+  if (
+    index.x >= coordinatesTopLeft.x &&
+    index.x <= coordinatesTopRight.x &&
+    index.y >= coordinatesBottomLeft.y &&
+    index.y <= coordinatesTopLeft.y
+  ) {
+    return true;
+  } else return false;
+}
 
 for (let i = 0; i < height * width; i++) {
   const isEvenRow = Math.floor(i / width) % 2 === 0;
   const isWidthEven = width % 2 === 0;
+
+  const indexCoordinates = getCoordinates(i, width, height);
+
+  const isIInSquare = isColliding(indexCoordinates, {
+    coordinatesTopLeft,
+    coordinatesBottomLeft,
+    coordinatesTopRight,
+    coordinatesBottomRight,
+  });
+
   if (i !== 0 && i % width === 0) {
     string = string + "\n";
+  } else if (isIInSquare) {
+    string = string + " ";
   } else if (i % 2 === 0) {
     string = isEvenRow && isWidthEven ? string + "-" : string + "#";
   } else {
